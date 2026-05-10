@@ -1,0 +1,75 @@
+:root {
+  --frequencia: #126ae2;
+  --nota: #126ae2;
+  --prova: #126ae2;
+
+  /* Cores para a regra dinâmica da nota */
+  --nota-baixa: #e23d28;     /* < 6  - vermelho */
+  --nota-media: #f08c1f;     /* 6 a <8 - laranja */
+  --nota-alta:  #28a745;     /* >= 8 - verde   */
+}
+
+.comp-aula {
+    background-color: white;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.titulo_aula {
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0 0 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #222;
+}
+
+.p {
+    font-size: 12px;
+    color: #555;
+    margin: 5px 0 10px 0;
+}
+
+.lables {
+    display: flex;
+}
+
+.lable-prova,
+.lable-frequencia,
+.lable-nota {
+    background-color: var(--prova);
+    padding: 6px 14px;
+    margin-bottom: 10px;
+    border-radius: 500px;
+    text-align: center;
+    margin-right: 8px;
+}
+
+.lable-prova {
+    background-color: var(--prova);
+    margin-bottom: 12px;
+}
+
+.lable-frequencia {
+    background-color: var(--frequencia);
+}
+
+.lable-nota {
+    background-color: var(--nota);
+}
+
+/* Modificadores dinâmicos da nota */
+.lable-nota.nota-baixa { background-color: var(--nota-baixa); }
+.lable-nota.nota-media { background-color: var(--nota-media); }
+.lable-nota.nota-alta  { background-color: var(--nota-alta);  }
+
+.p_lable {
+    font-size: 11px;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

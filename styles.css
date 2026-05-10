@@ -1,0 +1,147 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #2b2b2b;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.app {
+    width: 100%;
+    max-width: 380px;
+    background-color: #f0f2f5;
+    min-height: 90vh;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background-color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header .logo {
+    color: #126ae2;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.header .icon-menu,
+.header .icon-user {
+    font-size: 18px;
+    color: #555;
+    cursor: pointer;
+}
+
+/* Cards genéricos */
+.card {
+    background-color: white;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Saudação */
+.saudacao h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.aviso .icon {
+    color: #126ae2;
+    font-size: 14px;
+}
+
+.aviso p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* Evento */
+.evento {
+    padding: 0;
+    overflow: hidden;
+}
+
+.evento-img {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+}
+
+.evento-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.evento-img .seta-esq,
+.evento-img .seta-dir {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.evento-img .seta-esq { left: 8px; }
+.evento-img .seta-dir { right: 8px; }
+
+.evento-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.evento-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.evento-info p {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.evento-detalhes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 12px;
+    color: #555;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inatel App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles_componente.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <span class="icon-menu">&#9776;</span>
+            <h1 class="logo"><i>Inatel</i></h1>
+            <span class="icon-user">&#128100;</span>
+        </header>
+
+        <!-- Card de saudação -->
+        <section class="card saudacao">
+            <h2>Olá Raphael!</h2>
+            <div class="aviso">
+                <span class="icon">&#128230;</span>
+                <p>Você possui um armário reservado com entrega para hoje...</p>
+            </div>
+            <div class="aviso">
+                <span class="icon">&#9993;</span>
+                <p>Você possui uma pendência no financeiro...</p>
+            </div>
+        </section>
+
+        <!-- Componente de aulas -->
+        <aulas-component id="componente"></aulas-component>
+
+        <!-- Card de evento -->
+        <section class="card evento">
+            <div class="evento-img">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80" alt="Festa dos Alunos">
+                <span class="seta-esq">&#8249;</span>
+                <span class="seta-dir">&#8250;</span>
+            </div>
+            <div class="evento-info">
+                <h3>Festa dos Alunos 2025</h3>
+                <p>Venha comemorar a melhor Festa dos Alunos de todos os tempos!</p>
+                <div class="evento-detalhes">
+                    <span>&#128197; 18/05 às 19:00</span>
+                    <span>&#128205; Área Esportiva</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script_componente.js"></script>
+</body>
+</html>

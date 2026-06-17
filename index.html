@@ -1,55 +1,255 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inatel App</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="styles_componente.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>App Inatel · Mercado de Trabalho</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="app">
-        <!-- Header -->
-        <header class="header">
-            <span class="icon-menu">&#9776;</span>
-            <h1 class="logo"><i>Inatel</i></h1>
-            <span class="icon-user">&#128100;</span>
+  <!-- ================= MOLDURA DO APP ================= -->
+  <div class="app">
+
+    <!-- Header padrão (telas com bottom-nav) -->
+    <header class="header" id="header-padrao" style="display:none">
+      <img class="logo-img" src="logo-inatel.png" alt="Inatel Acadêmico">
+      <div class="header-acoes">
+        <button class="icon-btn" onclick="abrirNotificacoes()" aria-label="Notificações">
+          🔔<span class="badge" id="badge-notif">2</span>
+        </button>
+        <button class="icon-btn" onclick="irPara('tela-perfil')" aria-label="Perfil">👤</button>
+      </div>
+    </header>
+
+    <!-- ================= TELAS ================= -->
+    <div class="viewport">
+
+      <!-- TELA 1 · LOGIN -->
+      <section class="screen active" id="tela-login">
+        <div class="login-wrap">
+          <img class="login-logo-img" src="logo-inatel-branca.png" alt="Inatel Acadêmico">
+          <div class="login-sub">Acesse com sua conta acadêmica</div>
+          <div class="login-card">
+            <div class="campo" id="campo-email">
+              <label>E-mail acadêmico</label>
+              <input id="in-email" type="email" placeholder="nome@ges.inatel.br" autocomplete="username">
+              <span class="erro-msg">Informe um e-mail válido.</span>
+            </div>
+            <div class="campo" id="campo-senha">
+              <label>Senha</label>
+              <input id="in-senha" type="password" placeholder="Sua senha" autocomplete="current-password">
+              <span class="erro-msg">A senha precisa ter ao menos 4 caracteres.</span>
+            </div>
+            <button class="btn" id="btn-entrar" onclick="fazerLogin()">
+              <span class="btn-spinner"></span><span class="btn-label">Entrar</span>
+            </button>
+            <button class="login-biometria" onclick="fazerLogin()">
+              <span class="face">🆔</span> Entrar com biometria
+            </button>
+            <div style="text-align:center"><span class="esqueci" onclick="toast('Recuperação de senha (ilustrativo)')">Esqueci minha senha</span></div>
+          </div>
+          <div class="login-rodape">Mercado de Trabalho · Projeto IHM</div>
+        </div>
+      </section>
+
+      <!-- TELA 2 · INÍCIO -->
+      <section class="screen tem-nav" id="tela-inicio">
+        <div class="screen-corpo">
+          <div class="card saudacao">
+            <h2>Olá, Leonardo 👋</h2>
+            <div class="sub">Engenharia de Software · 7º período</div>
+          </div>
+
+          <div class="busca">
+            <span class="lupa">🔍</span>
+            <input placeholder="Buscar no app" onfocus="irPara('tela-vagas')">
+          </div>
+
+          <div class="card" style="padding:14px">
+            <div class="aviso"><span class="ico">📦</span><p>Você possui um armário reservado com entrega para hoje.</p></div>
+            <div class="aviso"><span class="ico">✉️</span><p>Você possui uma pendência no financeiro.</p></div>
+          </div>
+
+          <div class="secao-titulo" style="margin-top:18px">Acesso rápido</div>
+          <div class="atalhos">
+            <div class="atalho" onclick="toast('Tela ilustrativa do protótipo')">
+              <div class="ico">📊</div><div class="nome">Notas</div>
+            </div>
+            <div class="atalho" onclick="toast('Tela ilustrativa do protótipo')">
+              <div class="ico">📅</div><div class="nome">Horários</div>
+            </div>
+            <div class="atalho" onclick="toast('Tela ilustrativa do protótipo')">
+              <div class="ico">📰</div><div class="nome">Notícias</div>
+            </div>
+            <div class="atalho destaque" onclick="irPara('tela-vagas')">
+              <span class="tag-novo">novo</span>
+              <div class="ico" style="color:#fff">💼</div>
+              <div class="nome">Mercado de Trabalho</div>
+              <span class="tag-contagem" id="contagem-vagas">vagas no seu perfil</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 3 · VAGAS -->
+      <section class="screen tem-nav" id="tela-vagas">
+        <div class="screen-corpo">
+          <div class="secao-titulo" style="font-size:18px;margin-bottom:14px">Mercado de Trabalho</div>
+          <div class="busca barra-busca-vagas">
+            <span class="lupa">🔍</span>
+            <input placeholder="Cargo, empresa, área..." oninput="buscarVagas(this.value)">
+          </div>
+          <div class="chips" id="chips-tipo">
+            <div class="chip ativo" data-tipo="Todos">Todos</div>
+            <div class="chip" data-tipo="Estágio">Estágio</div>
+            <div class="chip" data-tipo="Trainee">Trainee</div>
+            <div class="chip" data-tipo="Júnior">Júnior</div>
+          </div>
+          <div class="linha-filtro">
+            <span>Vagas alinhadas ao seu perfil</span>
+            <button class="btn-filtros" id="btn-abrir-filtros" onclick="abrirFiltros()">
+              ⚙ Filtros <span class="pt" id="filtros-qtd">0</span>
+            </button>
+          </div>
+          <div id="lista-vagas"></div>
+        </div>
+      </section>
+
+      <!-- TELA 4 · FILTROS -->
+      <section class="screen" id="tela-filtros">
+        <header class="header contextual">
+          <button class="voltar" onclick="irPara('tela-vagas')">‹</button>
+          <span class="titulo-tela">Filtros</span>
         </header>
+        <div class="screen-corpo">
+          <div class="filtro-grupo">
+            <span class="lbl">Área</span>
+            <div class="opcoes">
+              <div class="opcao" data-area="Engenharia / TI" onclick="toggleOpcao(this)">Engenharia / TI</div>
+              <div class="opcao" data-area="Telecomunicações" onclick="toggleOpcao(this)">Telecomunicações</div>
+              <div class="opcao" data-area="Administração" onclick="toggleOpcao(this)">Administração</div>
+            </div>
+          </div>
+          <div class="filtro-grupo">
+            <span class="lbl">Modalidade</span>
+            <div class="opcoes">
+              <div class="opcao" data-mod="Presencial" onclick="toggleOpcao(this)">Presencial</div>
+              <div class="opcao" data-mod="Remoto" onclick="toggleOpcao(this)">Remoto</div>
+              <div class="opcao" data-mod="Híbrido" onclick="toggleOpcao(this)">Híbrido</div>
+            </div>
+          </div>
+          <div class="filtro-grupo">
+            <span class="lbl">Preferências</span>
+            <div class="toggle-linha">
+              <span>Somente empresas parceiras Inatel</span>
+              <label class="toggle"><input type="checkbox" id="chk-parceiras"><span class="trilho"></span></label>
+            </div>
+          </div>
+          <div class="filtro-acoes">
+            <button class="btn btn-secundario" onclick="limparFiltros()">Limpar</button>
+            <button class="btn" onclick="aplicarFiltros()">Aplicar filtros</button>
+          </div>
+        </div>
+      </section>
 
-        <!-- Card de saudação -->
-        <section class="card saudacao">
-            <h2>Olá Raphael!</h2>
-            <div class="aviso">
-                <span class="icon">&#128230;</span>
-                <p>Você possui um armário reservado com entrega para hoje...</p>
-            </div>
-            <div class="aviso">
-                <span class="icon">&#9993;</span>
-                <p>Você possui uma pendência no financeiro...</p>
-            </div>
-        </section>
+      <!-- TELA 5 · DETALHES DA VAGA -->
+      <section class="screen" id="tela-detalhes">
+        <header class="header contextual">
+          <button class="voltar" onclick="irPara('tela-vagas')">‹</button>
+          <span class="titulo-tela">Detalhes da vaga</span>
+        </header>
+        <div class="screen-corpo" id="det-conteudo"></div>
+      </section>
 
-        <!-- Componente de aulas -->
-        <aulas-component id="componente"></aulas-component>
+      <!-- TELA 6 · CONFIRMAR CANDIDATURA -->
+      <section class="screen" id="tela-confirmar">
+        <header class="header contextual">
+          <button class="voltar" onclick="irPara('tela-detalhes')">‹</button>
+          <span class="titulo-tela">Confirmar candidatura</span>
+        </header>
+        <div class="screen-corpo" id="confirma-conteudo"></div>
+      </section>
 
-        <!-- Card de evento -->
-        <section class="card evento">
-            <div class="evento-img">
-                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80" alt="Festa dos Alunos">
-                <span class="seta-esq">&#8249;</span>
-                <span class="seta-dir">&#8250;</span>
-            </div>
-            <div class="evento-info">
-                <h3>Festa dos Alunos 2025</h3>
-                <p>Venha comemorar a melhor Festa dos Alunos de todos os tempos!</p>
-                <div class="evento-detalhes">
-                    <span>&#128197; 18/05 às 19:00</span>
-                    <span>&#128205; Área Esportiva</span>
-                </div>
-            </div>
-        </section>
+      <!-- TELA 7 · SUCESSO -->
+      <section class="screen" id="tela-sucesso">
+        <div class="sucesso-wrap">
+          <div class="check-circulo">
+            <svg viewBox="0 0 52 52"><path class="traco" d="M14 27 l8 8 l16 -18"/></svg>
+          </div>
+          <h2>Candidatura enviada!</h2>
+          <p id="sucesso-txt"></p>
+          <button class="btn" onclick="irPara('tela-candidaturas')">Ver minhas candidaturas</button>
+          <button class="btn btn-fantasma" style="margin-top:10px" onclick="irPara('tela-vagas')">Ver outras vagas</button>
+        </div>
+      </section>
+
+      <!-- TELA 8 · MINHAS CANDIDATURAS -->
+      <section class="screen tem-nav" id="tela-candidaturas">
+        <div class="screen-corpo">
+          <div class="secao-titulo" style="font-size:18px;margin-bottom:14px">Minhas candidaturas</div>
+          <div id="lista-candidaturas"></div>
+        </div>
+      </section>
+
+      <!-- TELA 9 · ACOMPANHAMENTO -->
+      <section class="screen" id="tela-acompanhamento">
+        <header class="header contextual">
+          <button class="voltar" onclick="irPara('tela-candidaturas')">‹</button>
+          <span class="titulo-tela">Acompanhar candidatura</span>
+        </header>
+        <div class="screen-corpo" id="acomp-conteudo"></div>
+      </section>
+
+      <!-- TELA · CURRÍCULO -->
+      <section class="screen" id="tela-curriculo">
+        <header class="header contextual">
+          <button class="voltar" onclick="irPara('tela-perfil')">‹</button>
+          <span class="titulo-tela">Meu currículo</span>
+        </header>
+        <div class="screen-corpo" id="cv-conteudo"></div>
+      </section>
+
+      <!-- TELA · PERFIL -->
+      <section class="screen tem-nav" id="tela-perfil">
+        <div class="screen-corpo">
+          <div class="secao-titulo" style="font-size:18px;margin-bottom:14px">Perfil</div>
+          <div id="perfil-conteudo"></div>
+        </div>
+      </section>
+
     </div>
 
-    <script src="script_componente.js"></script>
+    <!-- ================= BOTTOM NAV ================= -->
+    <nav class="bottom-nav" id="bottom-nav" style="display:none">
+      <button class="nav-item" data-alvo="inicio" onclick="irPara('tela-inicio')">
+        <span class="ic">🏠</span> Início
+      </button>
+      <button class="nav-item" data-alvo="vagas" onclick="irPara('tela-vagas')">
+        <span class="ic">💼</span> Vagas
+      </button>
+      <button class="nav-item" data-alvo="candidaturas" onclick="irPara('tela-candidaturas')">
+        <span class="ic">📋</span> Candidaturas
+        <span class="nav-badge" id="nav-badge-cand">1</span>
+      </button>
+      <button class="nav-item" data-alvo="perfil" onclick="irPara('tela-perfil')">
+        <span class="ic">👤</span> Perfil
+      </button>
+    </nav>
+
+    <!-- PAINEL DE NOTIFICAÇÕES -->
+    <div class="painel-fundo" id="painel-fundo" onclick="fecharNotificacoes()"></div>
+    <aside class="painel" id="painel-notif">
+      <div class="painel-head">
+        <button class="voltar" style="font-size:22px;color:var(--azul);background:none;border:none;cursor:pointer" onclick="fecharNotificacoes()">‹</button>
+        <h3>Notificações</h3>
+      </div>
+      <div class="painel-corpo" id="painel-corpo"></div>
+    </aside>
+
+    <!-- ZONA DE TOASTS -->
+    <div class="toast-zona" id="toast-zona"></div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

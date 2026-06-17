@@ -15,7 +15,7 @@ const aluno = {
   primeiroNome: "Leonardo",
   curso: "Engenharia de Software",
   periodo: 7,                                   // usado p/ verificar compatibilidade
-  matricula: "GES-20210457",
+  matricula: "356",
   email: "leonardo.fernandes@ges.inatel.br",
   cr: 8.4,
   // Currículo (classe Curriculo) — importado do registro acadêmico do Inatel
@@ -435,7 +435,7 @@ function renderCurriculo() {
   $("#cv-conteudo").innerHTML = `
     <div class="card">
       <div class="perfil-topo">
-        <div class="avatar">${aluno.primeiroNome[0]}</div>
+        <div class="avatar"><img src="foto-perfil.jpg" alt="Foto de Leonardo"></div>
         <div>
           <div class="nome">${aluno.nome}</div>
           <div class="curso">${aluno.curso} · ${aluno.periodo}º período</div>
@@ -550,7 +550,7 @@ function renderPerfil() {
   $("#perfil-conteudo").innerHTML = `
     <div class="card">
       <div class="perfil-topo">
-        <div class="avatar">${aluno.primeiroNome[0]}</div>
+        <div class="avatar"><img src="foto-perfil.jpg" alt="Foto de Leonardo"></div>
         <div>
           <div class="nome">${aluno.nome}</div>
           <div class="curso">${aluno.curso} · ${aluno.periodo}º período</div>
